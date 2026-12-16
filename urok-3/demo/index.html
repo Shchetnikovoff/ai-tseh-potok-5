@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Урок 3: демо-пример (психолог)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>body{font:17px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 18px;color:#1d1d1f}table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top}th{background:#f5f5f7}code{background:#f5f5f7;padding:1px 4px;border-radius:4px}pre{background:#f5f5f7;padding:12px;overflow-x:auto;white-space:pre-wrap}a{color:#0071e3}h1{font-size:28px}h2{margin-top:2em;border-bottom:1px solid #eee}img{max-width:100%}.back{font-size:15px}:root{color-scheme:light}html,body{background:#fff!important;color:#1d1d1f!important}a{color:#0071e3!important}code{color:#1d1d1f!important;background:#f5f5f7!important}</style>
+</head>
+<body><p class="back"><a href="../index.html">← все материалы урока 3</a></p>
+<h1 id="записи-и-оплаты">Записи и оплаты</h1>
+<p><strong>Замысел:</strong> одна страница с расписанием и оплатами
+сессий для моей частной психологической практики.</p>
+<p><strong>Для кого:</strong> только для меня. Клиенты продолжают
+общаться со мной в Telegram.</p>
+<p><strong>Зачем:</strong> на прошлой неделе 14 записей и переносов
+заняли 140 минут. Одна накладка привела к сокращению сессии. Две
+неоплаченные сессии задержали 8000 ₽ на три дня.</p>
+<p><strong>Как пойму, что стало лучше:</strong> те же 14 записей и
+переносов занимают не больше 70 минут в неделю; двойных записей нет;
+вечером видны все долги. Экономия 70 минут пока цель, её нужно
+проверить.</p>
+<p><strong>Как работает от А до Я:</strong></p>
+<ol type="1">
+<li>Клиент пишет мне в Telegram.</li>
+<li>Я смотрю свободные промежутки в расписании.</li>
+<li>Согласовываю время с клиентом в Telegram.</li>
+<li>Добавляю встречу. Приложение проверяет пересечения и сохраняет
+запись.</li>
+<li>Отправляю клиенту подтверждение в Telegram.</li>
+<li>Отмечаю оплату до или после сессии.</li>
+<li>Вечером смотрю прошедшие неоплаченные встречи и сам напоминаю
+клиентам.</li>
+</ol>
+<p>При переносе меняю существующую встречу. Пересекающееся время
+сохранить нельзя. При отмене встреча остаётся с отметкой «Отменена»,
+освобождает окно и исключается из долгов.</p>
+<p><strong>Как выглядит:</strong> светлый экран со спокойными зелёными
+акцентами и крупными подписями. Сверху название и выбор недели. В центре
+расписание, свободные промежутки и карточки встреч: условное имя, время,
+формат, стоимость и оплата. Справа блок «Долги» со списком и общей
+суммой, независимо от выбранной недели. Долг обозначен текстом и
+цветом.</p>
+<p><strong>Данные:</strong> условное имя клиента, дата, начало и
+окончание встречи, формат «онлайн / кабинет», стоимость по умолчанию
+4000 ₽, отметки оплаты и отмены. Без контактов и содержания
+консультаций. Время показывается по Уфе.</p>
+<p>Начальные будущие встречи и текущие долги агент подготовит и внесёт
+по моему списку. Сам вручную переносить записи из заметок я не буду.
+Дальше новые договорённости вношу через приложение.</p>
+<p><strong>Первая версия:</strong> одна страница в браузере, одно
+устройство, без сервера и логина. Данные сохраняются в этом
+браузере.</p>
+<p>Три действия:</p>
+<ol type="1">
+<li>«Добавить встречу».</li>
+<li>«Изменить встречу», включая перенос и отмену.</li>
+<li>«Оплачено».</li>
+</ol>
+<p>Выбор недели переключает просмотр. Новая встреча по умолчанию не
+оплачена. В долгах появляются только завершившиеся неоплаченные
+встречи.</p>
+<p><strong>Не делаем сейчас:</strong></p>
+<ul>
+<li>Отправку сообщений и напоминаний.</li>
+<li>Доступ для клиентов.</li>
+<li>Самостоятельную онлайн-запись.</li>
+<li>Приём платежей.</li>
+<li>Синхронизацию устройств.</li>
+<li>Повторяющиеся встречи.</li>
+<li>Заметки о терапии.</li>
+<li>Отдельную кнопку импорта.</li>
+<li>Частичные оплаты и возвраты.</li>
+</ul>
+<p><strong>Куда растём:</strong> резервная копия и восстановление, затем
+повторяющиеся встречи. Другие возможности выбираем после проверки первой
+версии.</p>
+<p><strong>Открытые вопросы:</strong> перед сборкой определить способ
+резервного сохранения данных; очистка браузера может удалить записи.
+Правила платных отмен, частичных оплат и возвратов пока не определены и
+в первую версию не входят.</p>
+<h2 id="схема-от-а-до-я">Схема от А до Я</h2>
+<p><img src="skhema-ot-a-do-ya.png" /></p>
+<h2 id="макет-главного-экрана">Макет главного экрана</h2>
+<p><img src="maket-glavnogo-ekrana.png" /></p>
+</body>
+</html>

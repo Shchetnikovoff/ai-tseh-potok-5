@@ -1,0 +1,404 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>AI Цех · Урок 3 / Своё приложение · шпаргалка</title><link rel="icon" href="data:,"><link rel="stylesheet" href="fonts.css"><style>:root{--bg:#0d0f11;--card:#15181b;--card2:#1b1f23;--line:#2a2f34;--ink:#f2eee6;--muted:#a9a296;--soft:#d8d2c7;--copper:#e09a62;--green:#8CC084;--barh:76px;--c:#E7E1D6;--mono:'JB Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--barh) + 10px)}
+html.lib-open,html.lib-open body{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a{color:var(--copper)}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 100px}
+/* ---------- липкая панель */
+.bar{position:sticky;top:0;z-index:30;background:rgba(13,15,17,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:3px solid var(--c);transition:border-color .25s}
+.bar-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px 4px}
+.bar-brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
+.route{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.route::-webkit-scrollbar{display:none}
+.rt{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 4px;border-radius:9px;text-decoration:none;color:var(--ink);background:var(--cbg);border:1.5px solid var(--cln);font-size:13.5px;font-weight:700;transition:all .2s}
+.rt b{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#0d0f11;font-size:14px;font-weight:900}
+.rt span{display:none}
+.rt.on{background:var(--c);border-color:var(--c);color:#0d0f11}
+.rt.on b{background:#0d0f11;color:var(--c)}
+.rt.on span{display:inline}
+.rt.done{opacity:.55}
+.bar-lib{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;border:1.5px solid var(--copper);background:var(--copper);color:#0d0f11;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.bar-now{max-width:900px;margin:0 auto;padding:0 16px 7px;display:flex;align-items:center;gap:8px;font:600 13px/1.4 Inter,sans-serif;color:var(--c);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-now i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:0 0 auto}
+/* ---------- шапка */
+.brand{font:500 12.5px/1.4 var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;scroll-margin-top:200px}.brand b{color:var(--ink)}
+h1{font-size:42px;line-height:1.04;margin:12px 0 10px;letter-spacing:-.03em;font-weight:800}
+h1 span{color:var(--copper)}
+.sub{color:var(--muted);font-size:15.5px;margin:0 0 20px}.sub b{color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--copper);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15.5px;color:var(--soft)}
+.box b{color:var(--ink)}
+.legend,.routebox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.lg-h{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.lg{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.lg:first-of-type{border-top:0}
+.lg p{margin:0;font-size:15px;color:var(--soft)}.lg p b{color:var(--ink)}
+.lg-num{width:40px;height:40px;border-radius:10px;background:var(--c);color:#0d0f11;display:grid;place-items:center;font-weight:900;font-size:22px}
+.lg-copy,.lg-prac,.lg-lib,.pr-tag,.watch-tag,.prac-tag{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px;width:max-content}
+.watch-tag{background:#22272b;color:#cfd6d3;border:1.5px dashed #5d6a66}
+.lg-copy,.pr-tag{background:#ece6db;color:#0d0f11}
+.lg-prac{background:var(--green);color:#0d0f11}
+.lg-lib{background:transparent;color:var(--ink);border:1.5px solid var(--copper)}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rlist a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--cbg);border:1px solid var(--cln);border-left:5px solid var(--c);border-radius:10px;padding:8px 10px;font-size:15px}
+.rlist i{font-style:normal;width:30px;height:30px;border-radius:8px;background:var(--c);color:#0d0f11;display:grid;place-items:center;font-weight:900}
+.rlist em{font-style:normal;color:var(--c);font:500 12px/1.3 var(--mono)}
+/* ---------- блок урока */
+.st{margin:56px 0 0;padding:0 0 4px 16px;border-left:6px solid var(--c);scroll-margin-top:calc(var(--barh) + 8px)}
+.st-band{display:flex;gap:14px;align-items:center;background:var(--cbg);border:1px solid var(--cln);border-radius:14px;padding:12px 14px;margin-left:-4px}
+.num{flex:0 0 58px;height:58px;border-radius:13px;background:var(--c);color:#0d0f11;display:grid;place-items:center;font-size:28px;font-weight:900}
+.st h2{margin:2px 0 0;font-size:25px;line-height:1.2;letter-spacing:-.015em}
+.meta{font:500 12px/1.4 var(--mono);color:var(--c);letter-spacing:.07em;text-transform:uppercase}
+.subh{margin:32px 0 4px;font-size:19px;color:var(--c);letter-spacing:-.005em}
+.tx{margin:14px 0;color:var(--soft)}.tx b{color:var(--ink)}
+.tip{background:#171b1e;border:1px dashed #3a4247;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15.5px;color:var(--soft)}.tip b{color:var(--ink)}
+.warn{display:flex;gap:12px;align-items:flex-start;background:var(--cbg);border:1.5px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0;color:var(--soft);font-size:15.5px}
+.warn svg{color:var(--c);width:22px;height:22px;margin-top:2px}.warn b{color:var(--ink)}
+.go{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1c1916;border:1px solid #5a4331;color:var(--copper);text-decoration:none;font-weight:700;padding:13px 16px;border-radius:12px;margin:10px 0;word-break:break-word}
+.lessons{display:grid;gap:6px;margin:12px 0}
+.ls-i{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px;color:var(--soft)}
+.ls-i b{font:500 12.5px/1.6 var(--mono);color:var(--muted)}
+.ls-i strong{display:block;color:var(--ink)}
+.ls-i.now{border-color:var(--c);background:var(--cbg)}.ls-i.now b{color:var(--c)}
+.parts5,.terms5{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.parts5 div,.terms5 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft)}
+.parts5 i{font:500 12px var(--mono);color:var(--c);font-style:normal;display:block}
+.parts5 b,.terms5 b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:2px}
+.terms5 div.hot{border-color:var(--c);background:var(--cbg)}
+.checklist{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.checklist li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 12px;color:var(--soft);font-size:15.5px}
+.checklist b{color:var(--ink)}
+/* ---------- КОПИРУЕМ */
+.pr{background:var(--card);border:1.5px solid #3c444a;border-radius:14px;margin:14px 0;overflow:hidden;scroll-margin-top:calc(var(--barh) + 12px)}
+.pr-head{display:flex;align-items:center;gap:10px;padding:10px 10px 0 12px;flex-wrap:wrap}
+.pr-where{flex:1;min-width:150px;font-size:13.5px;color:var(--muted)}.pr-where b{color:var(--ink);font-weight:600}
+.pr-path{padding:8px 14px 0;font:500 12px/1.4 var(--mono);color:var(--c);letter-spacing:.03em}
+.pr-title{padding:4px 14px 0;font-weight:700;font-size:16.5px}
+.pr pre,.bot pre{white-space:pre-wrap;word-wrap:break-word;margin:0;padding:10px 14px 14px;font:14px/1.6 var(--mono);color:#ebe5da}
+.cp{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:#ece6db;border:1.5px solid #ece6db;color:#0d0f11;font:inherit;font-weight:800;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border-radius:9px;cursor:pointer}
+.cp.ok{background:var(--green);border-color:var(--green);color:#0d2016}
+.pr:target{box-shadow:0 0 0 3px var(--c)}
+/* ---------- СМОТРИМ */
+.watch{border:2px dashed #5d6a66;border-radius:12px;padding:14px;margin:18px 0;background:#121618}
+.watch h3{margin:10px 0 6px;font-size:20px}.watch>p{margin:0 0 8px;color:var(--soft)}
+/* ---------- ПРАКТИКА */
+.prac{background:var(--cbg);border:2px solid var(--c);border-radius:16px;padding:0 0 14px;margin:22px 0 8px;overflow:hidden;scroll-margin-top:calc(var(--barh) + 12px)}
+.prac-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--c);color:#0d0f11;padding:9px 14px}
+.prac-tag{padding:0;font-size:12.5px}
+.prac-min{font-weight:900;font-size:15px;white-space:nowrap}
+.prac h3{margin:12px 14px 4px;font-size:23px;letter-spacing:-.015em}
+.prac-where{margin:0 14px 8px;color:var(--muted);font-size:14.5px}.prac-where b{color:var(--ink);font-weight:600}
+.prac ol{margin:0 14px;padding-left:22px;color:var(--soft)}.prac li{margin:5px 0}
+.prac-res{margin:10px 14px 0;color:var(--soft);font-size:15.5px}.prac-res b{color:var(--c)}
+/* ---------- кнопка библиотеки */
+.libbtn{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:transparent;color:var(--ink);border:2px solid var(--c);border-radius:14px;padding:12px 14px;margin:16px 0;font:inherit;cursor:pointer}
+.libbtn svg{width:26px;height:26px;color:var(--c)}
+.libbtn span{flex:1;font-size:15px;color:var(--soft)}.libbtn span b{display:block;color:var(--ink);font-size:17px}
+.libbtn i{font-style:normal;font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0d0f11;background:var(--c);border-radius:7px;padding:7px 9px;white-space:nowrap}
+.next{display:flex;align-items:center;gap:10px;margin:32px 0 0;padding:12px 14px;border-radius:12px;text-decoration:none;color:#0d0f11;background:var(--c);font-weight:800}
+.next span{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}.next b{flex:1;font-size:17px}
+.links h2{margin:0 0 10px}
+.links{border-left-color:#E7E1D6}
+/* ---------- карточки библиотеки */
+.bot{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px;margin:14px 0;scroll-margin-top:12px}
+.bot:target,.bot.hit{box-shadow:0 0 0 3px var(--c)}
+.bot-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.blogo{width:42px;height:42px;border-radius:10px;object-fit:contain;background:#fff;padding:6px;flex:none}
+.blogo.dark{background:#22272b}
+.bot-tag{font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.bot h3{margin:2px 0 0;font-size:20px}
+.io{margin:8px 0;font-size:15px;color:var(--soft)}.io span{display:block;font:500 11.5px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.io.out span{color:var(--c)}
+.pr.inlib{margin:8px 0;border-color:#323a40;background:#111416}
+.pr.inlib pre{font-size:13.5px}
+.hid{display:none}
+/* ---------- домашка */
+.hw-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0;scroll-margin-top:calc(var(--barh) + 12px)}
+.hw-n{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#0d0f11;background:var(--c);border-radius:6px;padding:6px 9px;display:inline-block}
+.hw-step h3{margin:10px 0 6px;font-size:21px;letter-spacing:-.01em}
+.hw-step p{margin:6px 0;color:var(--soft);font-size:15.5px}.hw-step p b{color:var(--ink)}
+.hw-res b{color:var(--c)!important}
+.hw-fix{border-top:1px dashed var(--line);padding-top:8px}
+/* ---------- библиотека поверх */
+.lib{position:fixed;inset:0;z-index:50;background:rgba(5,6,7,.7);display:flex;justify-content:flex-end}
+.lib[hidden]{display:none}
+.lib-panel{width:min(780px,100%);height:100%;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-20px 0 60px #000a}
+.lib-top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.lib-close{display:flex;align-items:center;gap:8px;background:#ece6db;color:#0d0f11;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.lib-title{font-size:17px}
+.ltabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 4px}
+.ltab{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--cbg);border:1.5px solid var(--cln);color:var(--ink);border-radius:999px;padding:6px 12px 6px 6px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ltab i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--c);color:#0d0f11;display:grid;place-items:center;font-size:12px;font-weight:900}
+.ltab em{font-style:normal;color:var(--c);font-weight:800}
+.ltab.on{background:var(--c);border-color:var(--c);color:#0d0f11}.ltab.on em{color:#0d0f11}.ltab.on i{background:#0d0f11;color:var(--c)}
+#q{margin:8px 14px;width:calc(100% - 28px);font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lib-body{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 60px;-webkit-overflow-scrolling:touch}
+.lsec{padding-top:6px}
+.lsec h2{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-size:24px;color:var(--ink)}
+.lsec h2 i{font-style:normal;width:32px;height:32px;border-radius:9px;background:var(--c);color:#0d0f11;display:grid;place-items:center;font-size:17px;font-weight:900}
+.lib-sub{color:var(--muted);margin:0 0 10px;font-size:15px}
+.nores{color:var(--muted);text-align:center;margin:40px 0}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--c)}30%{box-shadow:0 0 0 6px var(--c)}100%{box-shadow:0 0 0 0 transparent}}
+.flash{animation:flash 1.1s ease-out}
+.backpill{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);background:#ece6db;color:#0d0f11;border:0;border-radius:999px;padding:11px 16px;font:inherit;font-size:14.5px;font-weight:800;box-shadow:0 8px 30px #000b;cursor:pointer}
+.backpill[hidden]{display:none}
+.backpill b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){
+ :root{--barh:76px}
+ body{font-size:16.5px}
+ .bar-brand{display:none}
+ .bar-in{padding:7px 10px 3px;gap:6px}
+ .route{gap:4px;overflow:visible;flex:1;justify-content:space-between}
+ .rt{height:34px;padding:0 3px;gap:0}.rt b{width:28px;height:28px;font-size:14px}
+ .rt.on span{display:none}.rt.on{padding:0 3px}
+ .bar-lib{height:32px;padding:0 9px}.bar-lib span{display:none}
+ .bar-now{padding:0 10px 6px}
+ h1{font-size:31px}.st{padding-left:10px;border-left-width:5px}.st h2{font-size:21px}
+ .num{flex-basis:46px;height:46px;font-size:22px}
+ .lg{grid-template-columns:1fr;gap:6px}
+ .parts5,.terms5{grid-template-columns:1fr}
+ .ls-i{grid-template-columns:1fr;gap:2px}
+ .pr pre,.bot pre{font-size:13px}
+ .rlist a{grid-template-columns:30px 1fr;font-size:14.5px}.rlist em{grid-column:2}
+ .libbtn{flex-wrap:wrap}.libbtn i{margin-left:38px}
+}
+@media print{.bar,.backpill,.lib,.cp,.libbtn,#q{display:none!important}body{background:#fff;color:#111}.pr,.bot,.box,.tip,.prac,.watch,.legend,.routebox,.hw-step{background:#fff!important;color:#111}.pr pre{color:#111}}
+
+/* ---------- таймкоды записи в домашке (10.11) */
+.tcs{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:10px 0}
+.tc{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:2px;min-width:0;text-decoration:none;color:var(--ink);background:var(--cbg);border:1px solid var(--cln);border-left:4px solid var(--c);border-radius:10px;padding:9px 12px;font-size:15px}
+.tc b{flex:0 0 auto;font:600 14px/1.4 var(--mono);color:var(--c);min-width:58px}
+.tc span{flex:1 1 150px;min-width:0}
+.tc svg{flex:0 0 16px;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2}
+.tc:hover{border-color:var(--c)}
+@media (max-width:400px){.tc svg{display:none}}
+</style></head><body><header class="bar" id="bar" data-word="Блок" data-start="Начало урока · маршрут ниже"><div class="bar-in"><a class="bar-brand" href="handout.html#top">neovida</a><nav class="route" aria-label="Маршрут"><a class="rt" href="handout.html#step-1" data-n="1" style="--c:#D88A4E;--cbg:rgba(216,138,78,0.1);--cln:rgba(216,138,78,0.4)" title="Старт"><b>1</b><span>Старт</span></a><a class="rt" href="handout.html#step-2" data-n="2" style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)" title="Как делают профи"><b>2</b><span>Как</span></a><a class="rt" href="handout.html#step-3" data-n="3" style="--c:#7FA6D6;--cbg:rgba(127,166,214,0.1);--cln:rgba(127,166,214,0.4)" title="Замысел и готовое"><b>3</b><span>Замысел</span></a><a class="rt" href="handout.html#step-4" data-n="4" style="--c:#8CC084;--cbg:rgba(140,192,132,0.1);--cln:rgba(140,192,132,0.4)" title="План и доска"><b>4</b><span>План</span></a><a class="rt" href="handout.html#step-5" data-n="5" style="--c:#E8B44F;--cbg:rgba(232,180,79,0.1);--cln:rgba(232,180,79,0.4)" title="Агент ведёт по доске"><b>5</b><span>Агент</span></a><a class="rt" href="handout.html#step-6" data-n="6" style="--c:#E07461;--cbg:rgba(224,116,97,0.1);--cln:rgba(224,116,97,0.4)" title="Итог и домашка"><b>6</b><span>Итог</span></a></nav></div><div class="bar-now"><i></i><span id="now">Начало урока · маршрут ниже</span></div></header><main class="wrap"><div id="top" class="brand"><b>neovida</b> · Нейропросвещение · AI Цех · поток 5</div><h1>Шпаргалка урока 3<br><span>Своё приложение от А до Я</span></h1><p class="sub"><b>Заказ, готовое, план кусочками, доска, и агент ведёт с проверкой. Ваша работа: «да» и «дальше».</b> Среда, 16 декабря 2026 · 19:00-21:00 · Уфа и Zoom</p><div class="legend"><div class="lg-h">Как читать шпаргалку</div><div class="lg"><span class="lg-num" style="--c:#8CC084">4</span><p><b>Цвет и номер = блок урока.</b> Тот же цвет на слайдах.</p></div><div class="lg"><span class="lg-prac"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 13.5a1.5 1.5 0 0 1 2.4-1.8L8 14"/></svg>Практика</span><p><b>Делаем сами.</b> Номер от 1 до 5, минуты, куда, что получится.</p></div><div class="lg"><span class="lg-copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копируем</span><p><b>Промпт с кнопкой.</b> Над ним: куда вставить.</p></div></div><div class="routebox"><div class="lg-h">Маршрут урока · 2 часа · 5 практик</div><ol class="rlist"><li style="--c:#D88A4E;--cbg:rgba(216,138,78,0.1);--cln:rgba(216,138,78,0.4)"><a href="handout.html#step-1"><i>1</i><span>Старт</span><em>7 мин</em></a></li><li style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><a href="handout.html#step-2"><i>2</i><span>Как делают профи</span><em>10 мин</em></a></li><li style="--c:#7FA6D6;--cbg:rgba(127,166,214,0.1);--cln:rgba(127,166,214,0.4)"><a href="handout.html#step-3"><i>3</i><span>Замысел и готовое</span><em>23 мин · практики 1-2</em></a></li><li style="--c:#8CC084;--cbg:rgba(140,192,132,0.1);--cln:rgba(140,192,132,0.4)"><a href="handout.html#step-4"><i>4</i><span>План и доска</span><em>17 мин · практика 3</em></a></li><li style="--c:#E8B44F;--cbg:rgba(232,180,79,0.1);--cln:rgba(232,180,79,0.4)"><a href="handout.html#step-5"><i>5</i><span>Агент ведёт по доске</span><em>45 мин · практики 4-5</em></a></li><li style="--c:#E07461;--cbg:rgba(224,116,97,0.1);--cln:rgba(224,116,97,0.4)"><a href="handout.html#step-6"><i>6</i><span>Итог и домашка</span><em>6 мин</em></a></li></ol></div><div class="box"><b>До старта.</b> Codex открыт в рабочей папке, где лежит idea-urok-3.md из домашки. Нет домашки: ничего страшного, практика 1 проведёт короткий допрос.</div>
+<section class="st" id="step-1" data-n="1" style="--c:#D88A4E;--cbg:rgba(216,138,78,0.1);--cln:rgba(216,138,78,0.4)"><div class="st-band"><div class="num">1</div><div><div class="meta">Блок 1 · 7 мин</div><h2>Старт</h2></div></div><p class="tx"><b>Цель вечера.</b> У каждого первая версия своего приложения открывается в браузере, и есть доска, по которой агент ведёт его дальше.</p><div class="tip"><b>С чем пришли.</b> idea-urok-3.md: одна идея, выбранная и прожаренная навыком grill-me, и отчёт в чате. Нет домашки: практика 1 начнёт с короткого допроса.</div><a class="next" href="handout.html#step-2" style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><span>Дальше</span><b>Блок 2 · Как делают профи</b></a></section>
+<section class="st" id="step-2" data-n="2" style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><div class="st-band"><div class="num">2</div><div><div class="meta">Блок 2 · 10 мин</div><h2>Как делают приложения профи</h2></div></div><p class="tx"><b>Одной просьбой или по шагам.</b> «Сделай мне CRM» заставляет агента угадывать. Профи идут по шагам: заказ, готовое, безопасность, кусочки, доска, и агент ведёт по кругу с проверкой.</p><ul class="checklist"><li style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><b>1 Заказ</b> что делаем, для кого, три действия, «готово, когда»</li><li style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><b>2 Сначала готовое</b> как сделали другие, берём идеи</li><li style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><b>3 Безопасность</b> без паролей в коде и настоящих данных клиентов</li><li style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><b>4 Кусочки</b> после каждого видно новое и его можно проверить</li><li style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><b>5 Доска</b> «Сделать, В работе, Проверка, Готово»</li><li style="--c:#4FB3A9;--cbg:rgba(79,179,169,0.1);--cln:rgba(79,179,169,0.4)"><b>6 Агент ведёт</b> делает, сам проверяет, двигает; вы пишете «дальше»</li></ul><div class="tip"><b>Правило первой версии.</b> Одна страница. Три действия. Данные в браузере. Всё большое (боты, оплата, сервер, CRM) уходит в «Куда растём».</div><a class="next" href="handout.html#step-3" style="--c:#7FA6D6;--cbg:rgba(127,166,214,0.1);--cln:rgba(127,166,214,0.4)"><span>Дальше</span><b>Блок 3 · Замысел и готовое</b></a></section>
+<section class="st" id="step-3" data-n="3" style="--c:#7FA6D6;--cbg:rgba(127,166,214,0.1);--cln:rgba(127,166,214,0.4)"><div class="st-band"><div class="num">3</div><div><div class="meta">Блок 3 · 23 мин · практики 1-2</div><h2>Замысел и готовое</h2></div></div><div class="prac" id="prac-1"><div class="prac-top"><span class="prac-tag"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 13.5a1.5 1.5 0 0 1 2.4-1.8L8 14"/></svg>Практика 1 из 5</span><span class="prac-min">13 мин</span></div><h3>Сверка замысла</h3><p class="prac-where">Куда: <b>Codex · новый чат в рабочей папке</b></p><ol><li>Новый чат Codex в рабочей папке, где лежит idea-urok-3.md</li><li>Вставьте промпт «Сверка замысла»</li><li>Ответьте на 1-2 вопроса «да» или поправкой</li><li>Прочитайте «Готово, когда» в тексте ZAKAZ.md и ответьте «да»</li></ol><p class="prac-res"><b>Что получится.</b> Папка prilozhenie и в ней ZAKAZ.md.</p></div><div class="pr" id="p0"><div class="pr-head"><span class="pr-tag"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копируем</span><span class="pr-where">Куда: <b>Codex · новый чат в рабочей папке</b></span><button class="cp" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копировать</button></div><div class="pr-path">Блок 3 · Практика 1 «Сверка замысла» · промпт 1 из 1</div><div class="pr-title">Сверка замысла</div><pre>Ты, агент, делаешь всё сам и не просишь меня ни о каких ручных действиях. Команды запускаешь сам, окна программ и страницы в браузере открываешь и заполняешь сам через управление компьютером и браузером (computer use).
+
+Задача: сверить замысел моего приложения перед сборкой. Работай в этой папке, всё приложение живёт в папке prilozhenie (нет её: создай).
+
+1. Найди idea-urok-3.md из домашки урока 2 в этой папке, в соседних папках не ищи. Нашёл: перескажи своими словами в 5-7 строк, что делаем, для кого и какие три действия в первой версии. Задай мне не больше двух вопросов, к каждому сразу свой вариант ответа.
+2. idea-urok-3.md нет: проведи короткий допрос (стоит навык grill-me: допрашивай по нему), не больше двух раундов по 4 вопроса, у каждого вопроса свой вариант ответа по моему AGENTS.md. Спрашивай про мою прошлую неделю и числа. Идеи нет: дай 5 идей своего приложения под мою работу, я выберу одну.
+3. Держи размер первой версии: одна страница в браузере, данные хранятся в браузере или в моём файле, без сервера, без входа по логину, без настоящих данных клиентов. Ядро не больше трёх действий. Всё большое (боты, почта, оплата, CRM, другие сервисы) уходит в «Куда растём».
+4. Собери prilozhenie/ZAKAZ.md: замысел одной фразой, для кого, боль в цифрах, три действия первой версии, «Готово, когда» (3-5 пунктов, которые я проверю сам глазами), чего не делаем сейчас, куда растём. Покажи текст и после моего «да» запиши.
+
+В самом конце ответа дай итог ровно в таком виде:
+ИТОГ
+1. Что требовал первый шаг этого промпта: ✅ / ❌ (почему)
+2. Второй шаг: ✅ / ❌ (почему)
+… по одному пункту на каждый шаг этого промпта, коротко
+Статус: ✅ задание завершено, можно переходить к следующему
+   или: ⏸ задание не завершено, жду от тебя: одно конкретное действие
+💡 Можно потом: только если есть идеи
+✅ ставь, только если сам проверил результат. Не спрашивай то, что уже есть в промпте, мелочи решай сам.
+
+Цель: вы с агентом одинаково понимаете, какое приложение делаем и что входит в первую версию, и это записано в ZAKAZ.md, по которому агент дальше работает сам.</pre></div><div class="prac" id="prac-2"><div class="prac-top"><span class="prac-tag"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 13.5a1.5 1.5 0 0 1 2.4-1.8L8 14"/></svg>Практика 2 из 5</span><span class="prac-min">10 мин</span></div><h3>Сначала готовое</h3><p class="prac-where">Куда: <b>Codex · тот же чат</b></p><ol><li>Вставьте промпт «Сначала готовое»</li><li>Пока агент ищет 2-3 минуты, перечитайте ZAKAZ.md</li><li>Прочитайте фразу «что берём, что режем»</li></ol><p class="prac-res"><b>Что получится.</b> GOTOVOE.md: 3 решения с GitHub и 2 сервиса, что берём как идею.</p></div><div class="pr" id="p1"><div class="pr-head"><span class="pr-tag"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копируем</span><span class="pr-where">Куда: <b>Codex · тот же чат</b></span><button class="cp" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копировать</button></div><div class="pr-path">Блок 3 · Практика 2 «Сначала готовое» · промпт 1 из 1</div><div class="pr-title">Сначала готовое</div><pre>Ты, агент, делаешь всё сам и не просишь меня ни о каких ручных действиях. Команды запускаешь сам, окна программ и страницы в браузере открываешь и заполняешь сам через управление компьютером и браузером (computer use).
+
+Задача: перед сборкой посмотреть, как такое уже сделали другие. Прочитай prilozhenie/ZAKAZ.md.
+
+1. Найди в интернете 3 похожих открытых решения на GitHub. По каждому: название и ссылка, что умеет, звёзды, когда последний раз обновлялось, лицензия, одна идея, которую берём в мою первую версию.
+2. Найди 2 готовых сервиса на рынке. По каждому: что умеет, сколько стоит, чего в нём не хватает мне.
+3. Ничего не скачивай и не устанавливай, чужой код не копируй, только смотри. Береги мой лимит: не больше 8 поисков, звёзды, дату и лицензию бери со страницы проекта и отдельно не перепроверяй, больше 3 решений и 2 сервисов не ищи.
+4. Запиши коротко в prilozhenie/GOTOVOE.md и в конце одной фразой: что берём как идею, что режем.
+
+В самом конце ответа дай итог ровно в таком виде:
+ИТОГ
+1. Что требовал первый шаг этого промпта: ✅ / ❌ (почему)
+2. Второй шаг: ✅ / ❌ (почему)
+… по одному пункту на каждый шаг этого промпта, коротко
+Статус: ✅ задание завершено, можно переходить к следующему
+   или: ⏸ задание не завершено, жду от тебя: одно конкретное действие
+💡 Можно потом: только если есть идеи
+✅ ставь, только если сам проверил результат. Не спрашивай то, что уже есть в промпте, мелочи решай сам.
+
+Цель: не изобретать велосипед: знать, как такие приложения уже сделаны, взять лучшие идеи и понимать, чем моё будет лучше для меня.</pre></div><a class="next" href="handout.html#step-4" style="--c:#8CC084;--cbg:rgba(140,192,132,0.1);--cln:rgba(140,192,132,0.4)"><span>Дальше</span><b>Блок 4 · План и доска</b></a></section>
+<section class="st" id="step-4" data-n="4" style="--c:#8CC084;--cbg:rgba(140,192,132,0.1);--cln:rgba(140,192,132,0.4)"><div class="st-band"><div class="num">4</div><div><div class="meta">Блок 4 · 17 мин · практика 3</div><h2>План кусочками и доска</h2></div></div><p class="tx"><b>Кусочек, а не слой.</b> Не «сделать базу, сделать дизайн», а «добавить встречу и увидеть её в неделе». После каждого кусочка в приложении видно новое, у каждой карточки строка «как проверить».</p><div class="prac" id="prac-3"><div class="prac-top"><span class="prac-tag"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 13.5a1.5 1.5 0 0 1 2.4-1.8L8 14"/></svg>Практика 3 из 5</span><span class="prac-min">17 мин</span></div><h3>План и доска</h3><p class="prac-where">Куда: <b>Codex · тот же чат</b></p><ol><li>Вставьте промпт «План и доска»</li><li>Агент смотрит на макет из домашки и пишет план с разделом «Безопасность»</li><li>Режет первую версию на 5-8 карточек и собирает доску</li><li>Доска открылась в браузере: колонки и счётчик «готово 0 из N»</li></ol><p class="prac-res"><b>Что получится.</b> plan.md, doska.html и KAK-RABOTAEM.md: правила, по которым агент дальше работает сам.</p></div><div class="pr" id="p2"><div class="pr-head"><span class="pr-tag"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копируем</span><span class="pr-where">Куда: <b>Codex · тот же чат</b></span><button class="cp" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копировать</button></div><div class="pr-path">Блок 4 · Практика 3 «План и доска» · промпт 1 из 1</div><div class="pr-title">План и доска</div><pre>Ты, агент, делаешь всё сам и не просишь меня ни о каких ручных действиях. Команды запускаешь сам, окна программ и страницы в браузере открываешь и заполняешь сам через управление компьютером и браузером (computer use).
+
+Задача: план сборки моего приложения и доска разработки. Прочитай prilozhenie/ZAKAZ.md и prilozhenie/GOTOVOE.md. Есть картинка макета из домашки (maket-glavnogo-ekrana.png): посмотри на неё, вид приложения берём с неё. Макета нет: не останавливайся, вид делай простой и аккуратный (светлый фон, один главный цвет, крупные кнопки) и макет обязательным нигде не пиши.
+
+1. Запиши prilozhenie/plan.md: что на экране, какие данные и где они хранятся, три действия по шагам. Раздел «Безопасность» простыми словами: никаких ключей и паролей в коде, настоящих данных клиентов в примерах нет, данные остаются в этом браузере, что будет при пустых полях.
+2. Разрежь первую версию на 5-8 карточек. Каждая карточка это маленький кусок, после которого в приложении видно что-то новое и это проверяется само по себе (не «сделать базу», а «добавить клиента и увидеть его в списке»). У каждой: номер, название, что получится, как проверить одной строкой, от какой карточки зависит. Первая карточка: каркас страницы по макету с примерами данных.
+3. Собери prilozhenie/doska.html: одна страница, всё в одном файле, без интернета. Колонки «Сделать», «В работе», «Проверка», «Готово». Сверху название приложения и счётчик «готово N из M». Карточки храни в самом файле одним списком в начале скрипта, чтобы двигать карточку правкой одной строки. У карточки в «Готово» строка «проверено: что увидел».
+4. Запиши правила работы по доске в prilozhenie/KAK-RABOTAEM.md: одна карточка за раз; перед работой перенести в «В работе»; сделать; проверить самому в браузере по строке «как проверить»; только после успешной проверки в «Готово» со строкой «проверено»; не прошла: починить и проверить снова; остальные карточки не трогать; приложение это prilozhenie/index.html, одна страница, данные в браузере, без библиотек из интернета.
+5. Открой доску в браузере сам и покажи мне. Код приложения пока не пиши.
+
+В самом конце ответа дай итог ровно в таком виде:
+ИТОГ
+1. Что требовал первый шаг этого промпта: ✅ / ❌ (почему)
+2. Второй шаг: ✅ / ❌ (почему)
+… по одному пункту на каждый шаг этого промпта, коротко
+Статус: ✅ задание завершено, можно переходить к следующему
+   или: ⏸ задание не завершено, жду от тебя: одно конкретное действие
+💡 Можно потом: только если есть идеи
+✅ ставь, только если сам проверил результат. Не спрашивай то, что уже есть в промпте, мелочи решай сам.
+
+Цель: превратить замысел в план из маленьких проверяемых кусочков и доску, на которой видно, что сделано, что в работе и что дальше.</pre></div><div class="tip"><b>Перерыв 5 минут.</b> После перерыва агент начинает строить.</div><a class="next" href="handout.html#step-5" style="--c:#E8B44F;--cbg:rgba(232,180,79,0.1);--cln:rgba(232,180,79,0.4)"><span>Дальше</span><b>Блок 5 · Агент ведёт по доске</b></a></section>
+<section class="st" id="step-5" data-n="5" style="--c:#E8B44F;--cbg:rgba(232,180,79,0.1);--cln:rgba(232,180,79,0.4)"><div class="st-band"><div class="num">5</div><div><div class="meta">Блок 5 · 45 мин · практики 4-5</div><h2>Агент ведёт по доске</h2></div></div><p class="tx"><b>Круг агента.</b> Берёт следующую карточку, делает, сам проверяет в браузере и на телефоне, двигает в «Готово» со строкой «проверено». Не прошло: чинит и проверяет снова.</p><div class="prac" id="prac-4"><div class="prac-top"><span class="prac-tag"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 13.5a1.5 1.5 0 0 1 2.4-1.8L8 14"/></svg>Практика 4 из 5</span><span class="prac-min">33 мин</span></div><h3>Дальше по доске</h3><p class="prac-where">Куда: <b>Codex · новый чат, дальше тот же</b></p><ol><li>Новый чат Codex в рабочей папке, вставьте промпт «Дальше по доске»</li><li>Агент делает одну карточку: 2-4 минуты</li><li>Посмотрите доску и приложение</li><li>Пишите «дальше», пока идёт блок</li></ol><p class="prac-res"><b>Что получится.</b> index.html открывается в браузере, на доске «готово 2-4 из N».</p><p class="prac-res"><b>Кончился лимит Codex.</b> Тот же промпт «Дальше по доске» вставьте в OpenCode, модель DeepSeek V4.1 Flash 1214 (вышла 14.12, в подписке Go уже стоит под именем deepseek-v4.1-flash). Доска помнит, где остановились.</p></div><div class="pr" id="p3"><div class="pr-head"><span class="pr-tag"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копируем</span><span class="pr-where">Куда: <b>Codex · новый чат в рабочей папке</b></span><button class="cp" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копировать</button></div><div class="pr-path">Блок 5 · Практика 4 «Дальше по доске» · промпт 1 из 2</div><div class="pr-title">Дальше по доске</div><pre>Ты, агент, делаешь всё сам и не просишь меня ни о каких ручных действиях. Команды запускаешь сам, окна программ и страницы в браузере открываешь и заполняешь сам через управление компьютером и браузером (computer use).
+
+Задача: следующая карточка на доске моего приложения. Прочитай prilozhenie/KAK-RABOTAEM.md и prilozhenie/doska.html и работай строго по этим правилам.
+
+1. Возьми следующую карточку из «Сделать», у которой готовы все зависимости. Перенеси её в «В работе» и обнови доску.
+2. Сделай её в prilozhenie/index.html. Вид держи по макету maket-glavnogo-ekrana.png, если он есть. Макета нет: простой аккуратный вид, это не причина останавливаться.
+3. Перенеси в «Проверка» и проверь сам: открой index.html в браузере и пройди строку «как проверить», как пользователь. Посмотри и на ширине телефона.
+4. Прошла: перенеси в «Готово» со строкой «проверено: что сделал и что увидел». Не прошла: почини и проверь снова, в «Готово» без проверки не переносить.
+5. Покажи мне коротко: какая карточка сделана, что теперь видно в приложении, счётчик «готово N из M» и какая карточка следующая. Дальше я напишу «дальше», и ты повторишь всё это со следующей карточкой.
+
+В самом конце ответа дай итог ровно в таком виде:
+ИТОГ
+1. Что требовал первый шаг этого промпта: ✅ / ❌ (почему)
+2. Второй шаг: ✅ / ❌ (почему)
+… по одному пункту на каждый шаг этого промпта, коротко
+Статус: ✅ задание завершено, можно переходить к следующему
+   или: ⏸ задание не завершено, жду от тебя: одно конкретное действие
+💡 Можно потом: только если есть идеи
+✅ ставь, только если сам проверил результат. Не спрашивай то, что уже есть в промпте, мелочи решай сам.
+
+Цель: агент сам ведёт моё приложение по доске кусочек за кусочком до работающей первой версии, а я вижу на доске, что сделано, что проверено и что дальше.</pre></div><div class="pr" id="p3b"><div class="pr-head"><span class="pr-tag"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копируем</span><span class="pr-where">Куда: <b>Codex · тот же чат, после каждой карточки</b></span><button class="cp" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копировать</button></div><div class="pr-path">Блок 5 · Практика 4 «Дальше по доске» · промпт 2 из 2</div><div class="pr-title">Дальше</div><pre>дальше</pre></div><div class="tip"><b>Если что-то пошло не так.</b> Делает всё сразу: «Стоп. Одна карточка за раз, по KAK-RABOTAEM.md». Не открывает браузер: разрешите Codex управлять браузером, ответьте «да». Не похоже на макет: «Сверь с maket-glavnogo-ekrana.png и поправь вид». Хочется большого: «Запиши в Куда растём». Кончился лимит: доделываем дома, доска помнит место.</div><div class="prac" id="prac-5"><div class="prac-top"><span class="prac-tag"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 13.5a1.5 1.5 0 0 1 2.4-1.8L8 14"/></svg>Практика 5 из 5</span><span class="prac-min">12 мин</span></div><h3>Проверка и показ</h3><p class="prac-where">Куда: <b>Codex · тот же чат</b></p><ol><li>Вставьте промпт «Проверка и показ»</li><li>Агент проходит «Готово, когда», безопасность и телефон</li><li>Чинит найденное, показывает таблицу проверок</li><li>Двое-трое показывают доску и приложение на экране</li></ol><p class="prac-res"><b>Что получится.</b> Таблица проверок и честная доска: что готово, что осталось на дом.</p></div><div class="pr" id="p4"><div class="pr-head"><span class="pr-tag"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копируем</span><span class="pr-where">Куда: <b>Codex · тот же чат</b></span><button class="cp" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Копировать</button></div><div class="pr-path">Блок 5 · Практика 5 «Проверка и показ» · промпт 1 из 1</div><div class="pr-title">Проверка и показ</div><pre>Ты, агент, делаешь всё сам и не просишь меня ни о каких ручных действиях. Команды запускаешь сам, окна программ и страницы в браузере открываешь и заполняешь сам через управление компьютером и браузером (computer use).
+
+Задача: проверка первой версии моего приложения перед показом. Работай с prilozhenie/index.html.
+
+1. Пройди по разделу «Готово, когда» в prilozhenie/ZAKAZ.md: открой страницу и проверь каждый пункт сам, как пользователь. Проверяй только то, что уже сделано по карточкам в «Готово». Пункт, для которого карточка ещё не сделана, отметь «ещё не сделано: карточка N» и ничего нового не строй: новое делаем только по доске.
+2. Проверь безопасность и мелочи: нет ли в коде ключей, паролей и настоящих данных клиентов; что будет с пустыми полями и странным вводом; как страница выглядит на телефоне; сохраняются ли данные после перезагрузки страницы.
+3. Нашёл ошибку в сделанном: почини минимальной правкой и проверь ещё раз. Не переписывай всё и не делай карточки из «Сделать».
+4. Обнови доску: что готово, что осталось. В конце таблица: что проверил, как, результат.
+
+В самом конце ответа дай итог ровно в таком виде:
+ИТОГ
+1. Что требовал первый шаг этого промпта: ✅ / ❌ (почему)
+2. Второй шаг: ✅ / ❌ (почему)
+… по одному пункту на каждый шаг этого промпта, коротко
+Статус: ✅ задание завершено, можно переходить к следующему
+   или: ⏸ задание не завершено, жду от тебя: одно конкретное действие
+💡 Можно потом: только если есть идеи
+✅ ставь, только если сам проверил результат. Не спрашивай то, что уже есть в промпте, мелочи решай сам.
+
+Цель: первая версия, которой можно пользоваться и показать людям: всё из «Готово, когда» работает, ничего опасного внутри нет.</pre></div><a class="next" href="handout.html#step-6" style="--c:#E07461;--cbg:rgba(224,116,97,0.1);--cln:rgba(224,116,97,0.4)"><span>Дальше</span><b>Блок 6 · Итог и домашка</b></a></section>
+<section class="st" id="step-6" data-n="6" style="--c:#E07461;--cbg:rgba(224,116,97,0.1);--cln:rgba(224,116,97,0.4)"><div class="st-band"><div class="num">6</div><div><div class="meta">Блок 6 · 6 мин</div><h2>Итог и домашка</h2></div></div><p class="tx"><b>Что у вас есть.</b> ZAKAZ.md, GOTOVOE.md, доска с проверкой у каждой карточки, первая версия в браузере и привычка «дальше».</p><div class="tip"><b>Домашка к уроку 4.</b> Довести доску до «готово N из N»: новый чат, промпт «Дальше по доске», потом «дальше». В конце «Проверка и показ». В чат: снимок доски и приложения и одна строка, что уже экономит время. Срок: понедельник, 21 декабря, 19:00.</div></section>
+</main><button class="backpill" id="backpill" type="button" hidden><span>Вернуться</span><b id="backto"></b></button><div class="lib" id="lib" hidden><button class="lib-close" type="button"></button><input id="q" type="search" hidden><div class="ltabs"></div><div id="libbody"></div><p class="nores" hidden></p></div><script>'use strict';
+// Браузер не восстанавливает прокрутку сам: место на странице держим мы (17.10: «назад» на телефоне уводил к старому якорю).
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// ---------- копирование: одна функция на все кнопки
+function copyText(t, btn, okText) {
+  const done = () => { const o = btn.innerHTML; btn.classList.add('ok'); if (okText) btn.textContent = okText; setTimeout(() => { btn.classList.remove('ok'); if (okText) btn.innerHTML = o; }, 1600); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, () => fallback(t, done)); else fallback(t, done);
+}
+function fallback(t, done) {
+  const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
+  try { document.execCommand('copy'); done(); } catch (e) { alert('Выделите текст и скопируйте вручную'); } a.remove();
+}
+document.querySelectorAll('.pr .cp').forEach(b => b.onclick = () => copyText(b.closest('.pr').querySelector('pre').textContent, b, 'Скопировано'));
+document.querySelectorAll('.bot button.cp.big').forEach(b => b.onclick = () => {
+  const card = b.closest('.bot'); copyText(card.querySelector('pre.hid').textContent, b, 'Скопировано');
+  const d = card.querySelector('details.peekd'); if (d) d.open = true;
+});
+document.querySelectorAll('.ask').forEach(b => b.onclick = () => copyText(b.textContent, b));
+
+// ---------- где мы сейчас: панель-маршрут
+const bar = document.getElementById('bar'), now = document.getElementById('now');
+const word = bar.dataset.word || 'Блок';
+const secs = [...document.querySelectorAll('main section.st[data-n]')];
+const chips = [...document.querySelectorAll('.rt')];
+const names = {}; chips.forEach(c => names[c.dataset.n] = c.title);
+let cur = null;
+const route = document.querySelector('.route');
+// Только горизонтальная прокрутка своей ленты. scrollIntoView здесь нельзя: он обрывает плавную прокрутку страницы
+// (17.10: номера блоков 3, 4, 5 «не давали прокрутиться»).
+function centerIn(box, el) { box.scrollLeft = el.offsetLeft - box.offsetLeft - (box.clientWidth - el.offsetWidth) / 2; }
+function setBarH() { document.documentElement.style.setProperty('--barh', bar.offsetHeight + 'px'); }
+function spy() {
+  const line = bar.offsetHeight + 60; let s = null;
+  for (const x of secs) { if (x.getBoundingClientRect().top <= line) s = x; }
+  const n = s ? s.dataset.n : null;
+  if (n === cur) return; cur = n;
+  chips.forEach(c => { c.classList.toggle('on', c.dataset.n === n); c.classList.toggle('done', n !== null && +c.dataset.n < +n); });
+  if (n) {
+    const col = getComputedStyle(s).getPropertyValue('--c').trim();
+    bar.style.setProperty('--c', col); document.querySelector('.bar-now').style.setProperty('--c', col);
+    now.textContent = `${word} ${n} из ${secs.length} · ${names[n]}`;
+    const on = chips.find(c => c.dataset.n === n); if (on) centerIn(route, on);
+  } else { bar.style.removeProperty('--c'); document.querySelector('.bar-now').style.removeProperty('--c'); now.textContent = bar.dataset.start || 'Начало урока · маршрут ниже'; }
+}
+window.addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+window.addEventListener('resize', () => { setBarH(); spy(); });
+setBarH(); spy();
+
+// ---------- вернуться: после любого перехода по ссылке внутри страницы
+const pill = document.getElementById('backpill'), backto = document.getElementById('backto');
+let backY = null, pillTimer = null;
+function hereLabel() { return cur ? `${word.toLowerCase()} ${cur} · ${names[cur].split(':')[0]}` : 'к началу'; }
+function rememberHere() {
+  backY = window.scrollY; backto.textContent = hereLabel(); pill.hidden = false;
+  clearTimeout(pillTimer); pillTimer = setTimeout(() => { pill.hidden = true; }, 15000);
+}
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a[href^="#"]'); if (!a || a.closest('#lib')) return;
+  const id = decodeURIComponent(a.getAttribute('href').slice(1)); const el = id && document.getElementById(id); if (!el) return;
+  ev.preventDefault(); rememberHere();
+  goTo(el);
+});
+// Переход мгновенный: длинная плавная прокрутка на телефоне не доезжала до места. Куда приехали, показывает вспышка.
+function jump(y) { window.scrollTo(0, Math.max(0, Math.round(y))); }
+function goTo(el) {
+  const target = () => el.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 8;
+  jump(target()); requestAnimationFrame(() => { if (Math.abs(el.getBoundingClientRect().top - bar.offsetHeight - 8) > 4) jump(target()); });
+  const band = el.querySelector('.st-band') || el; band.classList.remove('flash'); void band.offsetWidth; band.classList.add('flash');
+}
+pill.onclick = () => { const yb = backY; if (yb !== null) { jump(yb); requestAnimationFrame(() => jump(yb)); } pill.hidden = true; backY = null; };
+
+// ---------- библиотека поверх страницы: открыли, закрыли, вы на том же месте
+const lib = document.getElementById('lib'), body = document.getElementById('libbody'), q = document.getElementById('q');
+const tabs = [...document.querySelectorAll('.ltab')], lsecs = [...document.querySelectorAll('.lsec')];
+const cards = [...lib.querySelectorAll('.bot')];
+let savedY = 0;
+const ltabs = document.querySelector('.ltabs');
+function markTab(id) { tabs.forEach(t => t.classList.toggle('on', t.dataset.tab === id)); const on = tabs.find(t => t.dataset.tab === id); if (on) centerIn(ltabs, on); }
+function goInside(id) {
+  const el = document.getElementById(id); if (!el || !lib.contains(el)) return;
+  if (q.value) { q.value = ''; filter(); }
+  const sec = el.closest('.lsec'); if (sec) markTab(sec.id);
+  body.scrollTop += el.getBoundingClientRect().top - body.getBoundingClientRect().top - (el === sec ? 4 : 10);
+  if (el.classList.contains('bot')) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 2200); }
+}
+function openLib(id, push = true) {
+  if (lib.hidden) { savedY = window.scrollY; lib.hidden = false; document.documentElement.classList.add('lib-open'); if (push) history.pushState({ lib: 1 }, '', '#' + id); }
+  requestAnimationFrame(() => goInside(id));
+}
+function hideLib() { lib.hidden = true; document.documentElement.classList.remove('lib-open'); jump(savedY); requestAnimationFrame(() => jump(savedY)); setTimeout(() => jump(savedY), 60); }
+function closeLib() {
+  if (history.state && history.state.lib) { history.back(); return; }
+  hideLib(); history.replaceState(null, '', location.pathname + location.search);
+}
+document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openLib(b.dataset.lib));
+lib.querySelector('.lib-close').onclick = closeLib;
+lib.addEventListener('click', ev => { if (ev.target === lib) closeLib(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !lib.hidden) closeLib(); });
+let skipHash = false;
+window.addEventListener('popstate', () => { if (!lib.hidden) { skipHash = true; hideLib(); } });
+tabs.forEach(t => t.onclick = () => goInside(t.dataset.tab));
+body.addEventListener('scroll', () => { let s = lsecs[0]; for (const x of lsecs) { if (x.offsetTop - 40 <= body.scrollTop) s = x; } if (s && !q.value) markTab(s.id); }, { passive: true });
+function filter() {
+  const v = q.value.trim().toLowerCase(); let shown = 0;
+  cards.forEach(c => { const hit = !v || c.textContent.toLowerCase().includes(v); c.hidden = !hit; if (hit) shown++; });
+  lib.querySelectorAll('.grp').forEach(g => { let n = g.nextElementSibling, vis = false; while (n && !n.classList.contains('grp')) { if (n.classList.contains('bot') && !n.hidden) vis = true; n = n.nextElementSibling; } g.hidden = !!v && !vis; const s = g.nextElementSibling; if (s && s.classList.contains('grp-sub')) s.hidden = g.hidden; });
+  lsecs.forEach(s => { s.hidden = !!v && !s.querySelector('.bot:not([hidden])'); });
+  lib.querySelector('.nores').hidden = shown > 0;
+}
+q.addEventListener('input', filter);
+
+// ---------- ссылки со слайдов: #id промпта на странице или карточки в библиотеке
+function openHash() {
+  let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+  if (!id) { if (!lib.hidden) hideLib(); return; }
+  const el = document.getElementById(id); if (!el) return;
+  if (lib.contains(el)) { openLib(id, false); history.replaceState({ lib: 0 }, '', location.pathname + location.search); return; }
+  if (!lib.hidden) hideLib();
+  el.querySelectorAll('details').forEach(d => d.open = true);
+  setTimeout(() => goTo(el), 40);
+}
+// ссылка с #якорем в уже открытой шпаргалке; после закрытия библиотеки «назад» место не трогаем
+window.addEventListener('hashchange', () => { if (skipHash) { skipHash = false; return; } openHash(); });
+openHash();
+</script></body></html>

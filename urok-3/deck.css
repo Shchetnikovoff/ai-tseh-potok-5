@@ -366,3 +366,9 @@ dialog header button{font:500 15px Inter,sans-serif;color:var(--text);background
 /* 16.12: слайд по центру на узком экране (телефон), иначе уезжал за правый край */
 #viewport{display:block}
 #stage{position:absolute;left:50%;top:50%;margin:-450px 0 0 -800px}
+
+/* 16.12: подписи на титульных слайдах блоков (правило было только для .section, на слайдах без него текст наезжал) */
+.inblock{margin-top:40px;display:flex;flex-direction:column;gap:12px;max-width:900px}
+.inblock div{display:flex;gap:16px;align-items:baseline;font-size:23px;color:var(--text)}
+.inblock i{font-style:normal;font-family:var(--mono);font-size:14px;color:#0b0d0f;background:var(--c);border-radius:5px;padding:4px 8px 3px;flex:none}
+.inblock span{color:var(--muted)}

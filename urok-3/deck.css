@@ -362,3 +362,7 @@ dialog header button{font:500 15px Inter,sans-serif;color:var(--text);background
 .rg-plug rect{fill:#0e1113;stroke:#8CC084;stroke-width:2}
 .rg-svg .rg-plug text{fill:#8CC084;font-size:16px;letter-spacing:.14em;font-weight:500}
 @media (prefers-reduced-motion:reduce){.rg-spin{animation:none}}
+
+/* 16.12: слайд по центру на узком экране (телефон), иначе уезжал за правый край */
+#viewport{display:block}
+#stage{position:absolute;left:50%;top:50%;margin:-450px 0 0 -800px}
